@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shriti Bharti | Finance Professional</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/MotionPathPlugin.min.js"></script>
     <style>
         :root {
             --primary: #1a5276;
@@ -30,6 +33,7 @@
             line-height: 1.6;
             overflow-x: hidden;
             background-color: #f9f9f9;
+            perspective: 1000px;
         }
         
         h1, h2, h3, h4, h5 {
@@ -48,6 +52,7 @@
         
         section {
             padding: 80px 0;
+            position: relative;
         }
         
         .btn {
@@ -69,6 +74,14 @@
             box-shadow: var(--shadow);
         }
         
+        /* Animated Background Elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
         /* Header & Navigation */
         header {
             position: fixed;
@@ -79,6 +92,7 @@
             background: rgba(255, 255, 255, 0.95);
             box-shadow: var(--shadow);
             padding: 15px 0;
+            backdrop-filter: blur(10px);
         }
         
         nav {
@@ -107,10 +121,26 @@
             color: var(--dark);
             font-weight: 600;
             transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
         }
         
         .nav-links a:hover {
             color: var(--secondary);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
         }
         
         /* Hero Section */
@@ -126,19 +156,29 @@
         
         .hero-content {
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            width: 100%;
         }
         
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 1rem;
             color: white;
+            overflow: hidden;
+        }
+        
+        .hero h1 .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100%);
         }
         
         .hero p {
             font-size: 1.5rem;
             margin-bottom: 2rem;
             max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
         }
         
         .hero-bg {
@@ -152,15 +192,78 @@
             opacity: 0.1;
         }
         
+        /* Floating elements */
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        /* Apple-style Infinite Animation */
+        .infinite-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .anim-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+        
+        .anim-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform-origin: left center;
+        }
+        
+        .hero-image {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            z-index: 2;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
         /* About Section */
         .about {
             background: white;
+            overflow: hidden;
         }
         
         .section-title {
             text-align: center;
             margin-bottom: 50px;
             position: relative;
+            opacity: 0;
+            transform: translateY(30px);
         }
         
         .section-title:after {
@@ -182,6 +285,8 @@
         
         .about-text {
             flex: 1;
+            opacity: 0;
+            transform: translateX(-50px);
         }
         
         .about-image {
@@ -194,6 +299,13 @@
             box-shadow: var(--shadow);
             overflow: hidden;
             background-color: #f0f0f0;
+            opacity: 0;
+            transform: translateX(50px) rotateY(10deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover {
+            transform: translateX(50px) rotateY(0deg);
         }
         
         .profile-img {
@@ -235,14 +347,17 @@
             width: 50%;
             padding: 20px 40px;
             position: relative;
+            opacity: 0;
         }
         
         .timeline-item:nth-child(odd) {
             left: 0;
+            transform: translateX(-50px);
         }
         
         .timeline-item:nth-child(even) {
             left: 50%;
+            transform: translateX(50px);
         }
         
         .timeline-content {
@@ -250,12 +365,20 @@
             padding: 20px;
             border-radius: 8px;
             box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px) rotate(1deg);
         }
         
         .timeline-date {
             font-weight: 600;
             color: var(--secondary);
             margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
         .timeline-item:after {
@@ -289,15 +412,20 @@
             border-radius: 8px;
             box-shadow: var(--shadow);
             transition: transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px) rotateX(10deg);
         }
         
         .skill-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-10px) rotateX(0deg);
         }
         
         .skill-card h3 {
             color: var(--primary);
             margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .skill-list {
@@ -307,14 +435,16 @@
         .skill-list li {
             margin-bottom: 8px;
             position: relative;
-            padding-left: 20px;
+            padding-left: 30px;
+            display: flex;
+            align-items: center;
         }
         
-        .skill-list li:before {
-            content: '◆';
+        .skill-list li i {
             position: absolute;
             left: 0;
             color: var(--accent);
+            font-size: 18px;
         }
         
         /* Experience Section */
@@ -328,22 +458,31 @@
             border-radius: 8px;
             box-shadow: var(--shadow);
             margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
         }
         
         .exp-header {
             display: flex;
             justify-content: space-between;
             margin-bottom: 20px;
+            align-items: center;
         }
         
         .exp-company {
             font-weight: 700;
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .exp-date {
             color: var(--secondary);
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
         .exp-desc {
@@ -362,6 +501,8 @@
             padding: 30px;
             border-radius: 8px;
             box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
         }
         
         .contact-item {
@@ -417,10 +558,35 @@
         
         .social-links a:hover {
             background: var(--accent);
-            transform: translateY(-5px);
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        /* 3D Card effect for certifications */
+        .cert-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            opacity: 0;
+            transform: translateY(30px) rotateX(10deg);
+        }
+        
+        .cert-card:hover {
+            transform: translateY(-10px) rotateX(0deg) rotateY(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
         }
         
         /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-image {
+                width: 350px;
+                height: 350px;
+                right: 5%;
+            }
+        }
+        
         @media (max-width: 992px) {
             .about-content {
                 flex-direction: column;
@@ -443,6 +609,33 @@
             .timeline-item:after {
                 left: 20px !important;
             }
+            
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-image {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                margin: 40px auto;
+                width: 300px;
+                height: 300px;
+            }
+            
+            .hero-content {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
         }
         
         @media (max-width: 768px) {
@@ -457,60 +650,324 @@
             .nav-links {
                 display: none;
             }
+            
+            .hero-image {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+ .interactive-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a5276 0%, #2c3e50 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .financial-cube {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(30deg);
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+        }
+        
+        .cube-face:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateZ(10px);
+        }
+        
+        .cube-face i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .cube-face h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .cube-face p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .face-front {
+            transform: translateZ(150px);
+        }
+        
+        .face-back {
+            transform: translateZ(-150px) rotateY(180deg);
+        }
+        
+        .face-right {
+            transform: translateX(150px) rotateY(90deg);
+        }
+        
+        .face-left {
+            transform: translateX(-150px) rotateY(-90deg);
+        }
+        
+        .face-top {
+            transform: translateY(-150px) rotateX(90deg);
+        }
+        
+        .face-bottom {
+            transform: translateY(150px) rotateX(-90deg);
+        }
+        
+        .cube-container {
+            perspective: 1000px;
+            margin-bottom: 50px;
+        }
+        
+        .data-stream {
+            width: 80%;
+            margin: 0 auto;
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .data-item {
+            position: absolute;
+            background: rgba(241, 196, 15, 0.8);
+            border-radius: 4px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .interactive-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        
+        .control-btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(241, 196, 15, 0.4);
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .financial-cube {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .face-front {
+                transform: translateZ(100px);
+            }
+            
+            .face-back {
+                transform: translateZ(-100px) rotateY(180deg);
+            }
+            
+            .face-right {
+                transform: translateX(100px) rotateY(90deg);
+            }
+            
+            .face-left {
+                transform: translateX(-100px) rotateY(-90deg);
+            }
+            
+            .face-top {
+                transform: translateY(-100px) rotateX(90deg);
+            }
+            
+            .face-bottom {
+                transform: translateY(100px) rotateX(-90deg);
+            }
+            
+            .cube-face i {
+                font-size: 1.5rem;
+            }
+            
+            .cube-face h3 {
+                font-size: 1rem;
+            }
+            
+            .cube-face p {
+                font-size: 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Animated background elements -->
+    <div class="bg-element" style="width: 300px; height: 300px; background: var(--accent); top: 10%; left: 5%;"></div>
+    <div class="bg-element" style="width: 200px; height: 200px; background: var(--primary); top: 70%; right: 10%;"></div>
+    <div class="bg-element" style="width: 150px; height: 150px; background: var(--secondary); top: 30%; right: 20%;"></div>
+
+    <!-- Floating icons -->
+    <div class="floating-icon" style="top: 20%; left: 10%;"><i class="fas fa-chart-line"></i></div>
+    <div class="floating-icon" style="top: 50%; right: 15%;"><i class="fas fa-calculator"></i></div>
+    <div class="floating-icon" style="top: 80%; left: 20%;"><i class="fas fa-coins"></i></div>
+
+    <!-- Apple-style infinite animation -->
+    <div class="infinite-animation" id="infinite-anim"></div>
+
     <!-- Header & Navigation -->
     <header>
         <div class="container">
             <nav>
-                <div class="logo">SB</div>
+                <div class="logo">Shriti Bharti</div>
                 <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+                    <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                    <li><a href="#skills"><i class="fas fa-chart-line"></i> Skills</a></li>
+                    <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
-
+    <section class="interactive-section">
+        <div class="container">
+            <h2 class="section-title" style="color: #ecf0f1 !important;"><i class="fas fa-chart-network"></i> Financial Expertise Interactive Showcase</h2>
+            
+            <div class="cube-container">
+                <div class="financial-cube" id="financialCube">
+                    <div class="cube-face face-front">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Financial Analysis</h3>
+                        <p>FP&A, Statements, Cash Flow</p>
+                    </div>
+                    <div class="cube-face face-back">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Budgeting</h3>
+                        <p>Planning, Forecasting, Control</p>
+                    </div>
+                    <div class="cube-face face-right">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Investment Analysis</h3>
+                        <p>Portfolio Management, Trading</p>
+                    </div>
+                    <div class="cube-face face-left">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Technical Skills</h3>
+                        <p>Excel, Modeling, Reporting</p>
+                    </div>
+                    <div class="cube-face face-top">
+                        <i class="fas fa-coins"></i>
+                        <h3>Cost Monitoring</h3>
+                        <p>Variance Analysis, KPI Tracking</p>
+                    </div>
+                    <div class="cube-face face-bottom">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Collaboration</h3>
+                        <p>Cross-functional Teamwork</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-stream" id="dataStream">
+                <!-- Data items will be added dynamically -->
+            </div>
+            
+            <div class="interactive-controls">
+                <button class="control-btn" id="rotateAuto">
+                    <i class="fas fa-sync"></i> Auto Rotate
+                </button>
+                <button class="control-btn" id="explodeCube">
+                    <i class="fas fa-expand-alt"></i> Explore Skills
+                </button>
+            </div>
+        </div>
+    </section>
     <!-- Hero Section -->
     <section class="hero">
         <div class="container hero-content">
-            <h1>Shriti Bharti</h1>
-            <p>Finance Postgraduate Specializing in Financial Analysis & Portfolio Management</p>
-            <a href="#contact" class="btn">Get in Touch</a>
+            <h1 id="animated-name">
+                <!-- Letters will be populated by JavaScript -->
+            </h1>
+            <p id="hero-subtitle">Finance Postgraduate Specializing in Financial Analysis & Portfolio Management</p>
+            <a href="#contact" class="btn" id="hero-button"><i class="fas fa-paper-plane"></i> Get in Touch</a>
         </div>
+        
+        <!-- Hero image -->
+        <div class="hero-image">
+            <img src="img2.jpg" alt="Shriti Bharti - Finance Professional">
+        </div>
+        
         <div class="hero-bg"></div>
     </section>
 
+    <!-- Rest of the content remains the same -->
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title"><i class="fas fa-user"></i> About Me</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p>Finance postgraduate with hands-on experience in financial reporting and analysis, budget management, and variance analysis. Skilled in MS Excel, with strong abilities in cost monitoring, KPI tracking, and account reconciliation.</p>
                     <p>Adept at collaborating with cross-functional teams to deliver accurate financial insights and support strategic decision-making.</p>
                     <div class="personal-details">
-                        <p><strong>Date of Birth:</strong> 10-04-2001</p>
-                        <p><strong>Gender:</strong> Female</p>
-                        <p><strong>Nationality:</strong> Indian</p>
-                        <p><strong>Languages:</strong> English, Hindi</p>
+                        <p><strong><i class="fas fa-calendar-alt"></i> Date of Birth:</strong> 10-04-2001</p>
+                        <p><strong><i class="fas fa-venus"></i> Gender:</strong> Female</p>
+                        <p><strong><i class="fas fa-flag"></i> Nationality:</strong> Indian</p>
+                        <p><strong><i class="fas fa-language"></i> Languages:</strong> English, Hindi</p>
                     </div>
                 </div>
                 <div class="about-image">
                     <div class="profile-img">
-                        <!-- REPLACE THIS WITH YOUR IMAGE -->
-                        <!-- Instructions: -->
-                        <!-- 1. Add your image to the same folder as this HTML file -->
-                        <!-- 2. Name it 'shriti-profile.jpg' (or change the filename below) -->
-                        <!-- 3. Remove this comment and the next line, then uncomment the img tag below -->
+                        <!-- Image placeholder with icon -->
+                        <!--<div style="text-align: center;">
+                            <i class="fas fa-user-tie" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                            <p>Shriti Bharti</p>
+                            <p>Finance Professional</p>
+                        </div>-->
                         <img src="./img.jpg" alt="Shriti Bharti" style="width:100%;height:100%;object-fit:cover;">
-                        <!--Your Profile Image Here-->
                     </div>
                 </div>
             </div>
@@ -520,38 +977,38 @@
     <!-- Education Section -->
     <section id="education" class="education">
         <div class="container">
-            <h2 class="section-title">Education</h2>
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date">2023–2025</div>
+                        <div class="timeline-date"><i class="fas fa-calendar"></i> 2023–2025</div>
                         <h3>PGDM – Financial Management</h3>
-                        <p>Xavier Institute of Social Service, Ranchi</p>
-                        <p>CGPA: 7.56</p>
+                        <p><i class="fas fa-university"></i> Xavier Institute of Social Service, Ranchi</p>
+                        <p><i class="fas fa-star"></i> CGPA: 7.56</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date">2019–2022</div>
+                        <div class="timeline-date"><i class="fas fa-calendar"></i> 2019–2022</div>
                         <h3>B.Com (Hons.) – Accounting & Finance</h3>
-                        <p>Ranchi Women's College, Ranchi</p>
-                        <p>75.61%</p>
+                        <p><i class="fas fa-university"></i> Ranchi Women's College, Ranchi</p>
+                        <p><i class="fas fa-star"></i> 75.61%</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date">2019</div>
+                        <div class="timeline-date"><i class="fas fa-calendar"></i> 2019</div>
                         <h3>Senior Secondary (12th)</h3>
-                        <p>Jharkhand Academic Council</p>
-                        <p>79.20%</p>
+                        <p><i class="fas fa-university"></i> Jharkhand Academic Council</p>
+                        <p><i class="fas fa-star"></i> 79.20%</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date">2017</div>
+                        <div class="timeline-date"><i class="fas fa-calendar"></i> 2017</div>
                         <h3>Secondary Education (10th)</h3>
-                        <p>ICSE</p>
-                        <p>66.80%</p>
+                        <p><i class="fas fa-university"></i> ICSE</p>
+                        <p><i class="fas fa-star"></i> 66.80%</p>
                     </div>
                 </div>
             </div>
@@ -561,42 +1018,42 @@
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
-            <h2 class="section-title">Key Skills</h2>
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Key Skills</h2>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <h3>Financial Analysis</h3>
+                    <h3><i class="fas fa-chart-pie"></i> Financial Analysis</h3>
                     <ul class="skill-list">
-                        <li>Financial Planning & Analysis (FP&A)</li>
-                        <li>Income Statement Analysis</li>
-                        <li>Balance Sheet Analysis</li>
-                        <li>Cash Flow Analysis</li>
+                        <li><i class="fas fa-check"></i> Financial Planning & Analysis (FP&A)</li>
+                        <li><i class="fas fa-check"></i> Income Statement Analysis</li>
+                        <li><i class="fas fa-check"></i> Balance Sheet Analysis</li>
+                        <li><i class="fas fa-check"></i> Cash Flow Analysis</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h3>Budgeting & Forecasting</h3>
+                    <h3><i class="fas fa-calculator"></i> Budgeting & Forecasting</h3>
                     <ul class="skill-list">
-                        <li>Budget Preparation</li>
-                        <li>Forecasting</li>
-                        <li>Cost Monitoring & Control</li>
-                        <li>Variance & Trend Analysis</li>
+                        <li><i class="fas fa-check"></i> Budget Preparation</li>
+                        <li><i class="fas fa-check"></i> Forecasting</li>
+                        <li><i class="fas fa-check"></i> Cost Monitoring & Control</li>
+                        <li><i class="fas fa-check"></i> Variance & Trend Analysis</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h3>Investment Analysis</h3>
+                    <h3><i class="fas fa-chart-line"></i> Investment Analysis</h3>
                     <ul class="skill-list">
-                        <li>Portfolio Management</li>
-                        <li>Competitive Analysis</li>
-                        <li>Trading Indicators</li>
-                        <li>Technical Analysis</li>
+                        <li><i class="fas fa-check"></i> Portfolio Management</li>
+                        <li><i class="fas fa-check"></i> Competitive Analysis</li>
+                        <li><i class="fas fa-check"></i> Trading Indicators</li>
+                        <li><i class="fas fa-check"></i> Technical Analysis</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h3>Technical Skills</h3>
+                    <h3><i class="fas fa-laptop-code"></i> Technical Skills</h3>
                     <ul class="skill-list">
-                        <li>MS Excel (VLOOKUP, Pivot Tables, Macros)</li>
-                        <li>Financial Modeling</li>
-                        <li>Data Analysis</li>
-                        <li>Financial Reporting</li>
+                        <li><i class="fas fa-check"></i> MS Excel (VLOOKUP, Pivot Tables, Macros)</li>
+                        <li><i class="fas fa-check"></i> Financial Modeling</li>
+                        <li><i class="fas fa-check"></i> Data Analysis</li>
+                        <li><i class="fas fa-check"></i> Financial Reporting</li>
                     </ul>
                 </div>
             </div>
@@ -606,40 +1063,40 @@
     <!-- Experience Section -->
     <section id="experience" class="experience">
         <div class="container">
-            <h2 class="section-title">Experience</h2>
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> Experience</h2>
             <div class="experience-card">
                 <div class="exp-header">
-                    <div class="exp-company">Bharti AXA Life Insurance Co. Ltd.</div>
-                    <div class="exp-date">22 April 2024 - 22 June 2024</div>
+                    <div class="exp-company"><i class="fas fa-building"></i> Bharti AXA Life Insurance Co. Ltd.</div>
+                    <div class="exp-date"><i class="fas fa-calendar"></i> 22 April 2024 - 22 June 2024</div>
                 </div>
-                <h3>Summer Internship</h3>
-                <p><strong>Project Area:</strong> Fundamental and technical analysis of financial sector.</p>
+                <h3><i class="fas fa-user-tie"></i> Summer Internship</h3>
+                <p><strong><i class="fas fa-tasks"></i> Project Area:</strong> Fundamental and technical analysis of financial sector.</p>
                 <div class="exp-desc">
                     <ul class="skill-list">
-                        <li>Conducted financial data analysis to assess portfolio performance.</li>
-                        <li>Utilized trading indicators for market movement predictions.</li>
-                        <li>Created Excel-based financial models for reporting and analysis.</li>
-                        <li>Applied competitive analysis to benchmark financial sector performance.</li>
+                        <li><i class="fas fa-check"></i> Conducted financial data analysis to assess portfolio performance.</li>
+                        <li><i class="fas fa-check"></i> Utilized trading indicators for market movement predictions.</li>
+                        <li><i class="fas fa-check"></i> Created Excel-based financial models for reporting and analysis.</li>
+                        <li><i class="fas fa-check"></i> Applied competitive analysis to benchmark financial sector performance.</li>
                     </ul>
                 </div>
             </div>
             
-            <h3 class="section-title" style="margin-top: 50px;">Certifications</h3>
+            <h3 class="section-title" style="margin-top: 50px;"><i class="fas fa-certificate"></i> Certifications</h3>
             <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>SEBI</h3>
+                <div class="cert-card">
+                    <h3><i class="fas fa-award"></i> SEBI</h3>
                     <p>Investor Certification Examination</p>
                 </div>
-                <div class="skill-card">
-                    <h3>ChatGPT Bootcamp</h3>
+                <div class="cert-card">
+                    <h3><i class="fas fa-award"></i> ChatGPT Bootcamp</h3>
                     <p>Business analytics applications</p>
                 </div>
-                <div class="skill-card">
-                    <h3>Excel Bootcamp</h3>
+                <div class="cert-card">
+                    <h3><i class="fas fa-award"></i> Excel Bootcamp</h3>
                     <p>Advanced functions, data analysis, pivot tables</p>
                 </div>
-                <div class="skill-card">
-                    <h3>Foundations of Stock Trading</h3>
+                <div class="cert-card">
+                    <h3><i class="fas fa-award"></i> Foundations of Stock Trading</h3>
                     <p>Stock market fundamentals</p>
                 </div>
             </div>
@@ -649,31 +1106,32 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Contact Me</h2>
+            <h2 class="section-title"><i class="fas fa-envelope"></i> Contact Me</h2>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h3>Get In Touch</h3>
+                    <h3><i class="fas fa-paper-plane"></i> Get In Touch</h3>
                     <div class="contact-item">
-                        <div class="contact-icon">📍</div>
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <p>33 Purulia Road Dangratoli,</p>
-                            <p>Ranchi Jharkhand-834001</p>
+                            <p>Ranchi, Jharkhand-834001</p>
+                            <p>Gurugram, Haryana - 122001</p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">📞</div>
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
                         <div>
-                            <p>+91-720942575</p>
+                            <p>+91-7209425754</p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">✉️</div>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div>
                             <p>shriti.bharti104@gmail.com</p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">🔗</div>
+                        <div class="contact-icon"><i class="fas fa-globe"></i></div>
                         <div>
                             <p><a href="https://www.linkedin.com/in/shriti-bharti-897bb3266" target="_blank">LinkedIn Profile</a></p>
                         </div>
@@ -686,69 +1144,489 @@
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <p>&copy; 2023 Shriti Bharti. All Rights Reserved.</p>
+            <p><i class="far fa-copyright"></i> 2023 Shriti Bharti. All Rights Reserved.</p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/shriti-bharti-897bb3266" target="_blank">in</a>
-                <a href="mailto:shriti.bharti104@gmail.com">✉️</a>
+                <a href="https://www.linkedin.com/in/shriti-bharti-897bb3266" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:shriti.bharti104@gmail.com"><i class="far fa-envelope"></i></a>
             </div>
         </div>
     </footer>
-
-    <!-- GSAP Animation Script -->
     <script>
+        // Previous JavaScript remains the same
+        
+        // New interactive element functionality
         document.addEventListener('DOMContentLoaded', function() {
-            // Register ScrollTrigger plugin
-            gsap.registerPlugin(ScrollTrigger);
+            // Get elements
+            const cube = document.getElementById('financialCube');
+            const dataStream = document.getElementById('dataStream');
+            const rotateAutoBtn = document.getElementById('rotateAuto');
+            const explodeCubeBtn = document.getElementById('explodeCube');
             
-            // Hero section animation
-            gsap.from('.hero-content', {
-                duration: 1,
-                y: 50,
-                opacity: 0,
-                ease: 'power3.out'
+            // Financial terms for data stream
+            const financialTerms = [
+                "Financial Analysis", "Budget Forecasting", "Variance Analysis", 
+                "Portfolio Management", "Excel Modeling", "KPI Tracking", 
+                "Cash Flow Analysis", "Cost Control", "Investment Strategy",
+                "Financial Reporting", "Data Analysis", "Market Research"
+            ];
+            
+            // Create data stream items
+            function createDataItems() {
+                for (let i = 0; i < 8; i++) {
+                    const term = financialTerms[Math.floor(Math.random() * financialTerms.length)];
+                    const dataItem = document.createElement('div');
+                    dataItem.className = 'data-item';
+                    dataItem.textContent = term;
+                    
+                    // Random positioning
+                    const top = Math.random() * 60;
+                    const left = Math.random() * 80;
+                    dataItem.style.top = `${top}%`;
+                    dataItem.style.left = `${left}%`;
+                    
+                    // Random size
+                    const size = Math.random() * 0.5 + 0.8;
+                    dataItem.style.transform = `scale(${size})`;
+                    
+                    dataStream.appendChild(dataItem);
+                    
+                    // Animate the data item
+                    animateDataItem(dataItem);
+                }
+            }
+            
+            // Animate data items
+            function animateDataItem(item) {
+                const direction = Math.random() > 0.5 ? 1 : -1;
+                const duration = Math.random() * 10 + 10;
+                
+                gsap.to(item, {
+                    x: `+=${direction * 200}`,
+                    y: `+=${Math.random() * 40 - 20}`,
+                    duration: duration,
+                    opacity: Math.random() * 0.5 + 0.5,
+                    onComplete: function() {
+                        // Reset position and restart animation
+                        gsap.set(item, { x: 0, y: 0 });
+                        animateDataItem(item);
+                    }
+                });
+            }
+            
+            // Auto rotation animation
+            let rotationAnimation;
+            let isRotating = true;
+            
+            function startRotation() {
+                rotationAnimation = gsap.to(cube, {
+                    rotationY: '+=360',
+                    rotationX: '+=180',
+                    duration: 30,
+                    repeat: -1,
+                    ease: 'none'
+                });
+            }
+            
+            function stopRotation() {
+                if (rotationAnimation) rotationAnimation.kill();
+            }
+            
+            // Explode cube animation
+            function explodeCube() {
+                // Stop auto rotation
+                stopRotation();
+                isRotating = false;
+                rotateAutoBtn.innerHTML = '<i class="fas fa-sync"></i> Auto Rotate';
+                
+                // Animate faces outwards
+                gsap.to('.face-front', {
+                    z: 250,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                });
+                
+                gsap.to('.face-back', {
+                    z: -250,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                });
+                
+                gsap.to('.face-right', {
+                    x: 250,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                });
+                
+                gsap.to('.face-left', {
+                    x: -250,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                });
+                
+                gsap.to('.face-top', {
+                    y: -250,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                });
+                
+                gsap.to('.face-bottom', {
+                    y: 250,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                });
+            }
+            
+            // Reset cube animation
+            function resetCube() {
+                // Animate faces back to original positions
+                gsap.to('.cube-face', {
+                    x: 0,
+                    y: 0,
+                    z: 0,
+                    duration: 1.5,
+                    ease: 'power2.out',
+                    onComplete: function() {
+                        if (isRotating) {
+                            startRotation();
+                        }
+                    }
+                });
+            }
+            
+            // Button event handlers
+            rotateAutoBtn.addEventListener('click', function() {
+                isRotating = !isRotating;
+                
+                if (isRotating) {
+                    startRotation();
+                    this.innerHTML = '<i class="fas fa-sync"></i> Auto Rotate';
+                    resetCube();
+                } else {
+                    stopRotation();
+                    this.innerHTML = '<i class="fas fa-play"></i> Start Rotation';
+                }
             });
             
-            // Animate sections on scroll
-            gsap.utils.toArray('section').forEach(section => {
-                gsap.from(section, {
-                    scrollTrigger: {
-                        trigger: section,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none'
-                    },
-                    y: 50,
-                    opacity: 0,
+            explodeCubeBtn.addEventListener('click', function() {
+                if (this.dataset.exploded === 'true') {
+                    this.dataset.exploded = 'false';
+                    this.innerHTML = '<i class="fas fa-expand-alt"></i> Explore Skills';
+                    resetCube();
+                } else {
+                    this.dataset.exploded = 'true';
+                    this.innerHTML = '<i class="fas fa-compress-alt"></i> Reset View';
+                    explodeCube();
+                }
+            });
+            
+            // Mouse move interaction for manual rotation
+            document.addEventListener('mousemove', function(e) {
+                if (!isRotating) return;
+                
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                
+                const rotateX = (e.clientY - centerY) / centerY * 10;
+                const rotateY = (e.clientX - centerX) / centerX * 10;
+                
+                gsap.to(cube, {
+                    rotationX: rotateX,
+                    rotationY: rotateY,
                     duration: 1
                 });
             });
             
+            // Initialize
+            createDataItems();
+            startRotation();
+            
+            // Add pulse animation to data items periodically
+            setInterval(() => {
+                const items = document.querySelectorAll('.data-item');
+                const randomItem = items[Math.floor(Math.random() * items.length)];
+                
+                const pulse = document.createElement('div');
+                pulse.className = 'pulse-ring';
+                randomItem.appendChild(pulse);
+                
+                gsap.to(pulse, {
+                    width: '200%',
+                    height: '200%',
+                    top: '-50%',
+                    left: '-50%',
+                    opacity: 1,
+                    duration: 1,
+                    onComplete: function() {
+                        pulse.remove();
+                    }
+                });
+            }, 1000);
+        });
+    </script>
+    <!-- GSAP Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Register ScrollTrigger plugin
+            gsap.registerPlugin(ScrollTrigger, TextPlugin, MotionPathPlugin);
+            
+            // Create Apple-style infinite animation
+            function createInfiniteAnimation() {
+                const container = document.getElementById('infinite-anim');
+                
+                // Create animated elements
+                for (let i = 0; i < 15; i++) {
+                    const size = Math.random() * 40 + 20;
+                    const elem = document.createElement('div');
+                    elem.className = 'anim-element';
+                    elem.style.width = `${size}px`;
+                    elem.style.height = `${size}px`;
+                    
+                    // Random position
+                    const xPos = Math.random() * 100;
+                    const yPos = Math.random() * 100;
+                    
+                    gsap.set(elem, {
+                        x: `${xPos}%`,
+                        y: `${yPos}%`,
+                    });
+                    
+                    // Create animation path
+                    const path = [
+                        {x: `${xPos}%`, y: `${yPos}%`},
+                        {x: `${(xPos + Math.random() * 30 - 15)}%`, y: `${(yPos + Math.random() * 30 - 15)}%`},
+                        {x: `${(xPos + Math.random() * 60 - 30)}%`, y: `${(yPos + Math.random() * 60 - 30)}%`},
+                        {x: `${xPos}%`, y: `${yPos}%`}
+                    ];
+                    
+                    // Animate along path
+                    gsap.to(elem, {
+                        motionPath: {
+                            path: path,
+                            curviness: 1.5,
+                            autoRotate: true
+                        },
+                        duration: Math.random() * 10 + 15,
+                        repeat: -1,
+                        ease: "sine.inOut"
+                    });
+                    
+                    // Add pulsing effect
+                    gsap.to(elem, {
+                        scale: 1.3,
+                        opacity: 0.2,
+                        duration: 2,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "sine.inOut",
+                        delay: Math.random() * 2
+                    });
+                    
+                    container.appendChild(elem);
+                }
+                
+                // Create connecting lines
+                for (let i = 0; i < 10; i++) {
+                    const line = document.createElement('div');
+                    line.className = 'anim-line';
+                    
+                    const width = Math.random() * 200 + 100;
+                    line.style.width = `${width}px`;
+                    
+                    const xPos = Math.random() * 100;
+                    const yPos = Math.random() * 100;
+                    const rotation = Math.random() * 360;
+                    
+                    gsap.set(line, {
+                        x: `${xPos}%`,
+                        y: `${yPos}%`,
+                        rotation: rotation
+                    });
+                    
+                    // Animate line
+                    gsap.to(line, {
+                        scaleX: 1.5,
+                        opacity: 0.8,
+                        duration: 3,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "sine.inOut",
+                        delay: Math.random() * 3
+                    });
+                    
+                    container.appendChild(line);
+                }
+            }
+            
+            // Animate name letter by letter
+            const name = "Shriti Bharti";
+            const nameElement = document.getElementById('animated-name');
+            
+            // Create spans for each character
+            name.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                nameElement.appendChild(span);
+            });
+            
+            // Hero section animation
+            const tl = gsap.timeline();
+            
+            // Create infinite animation
+            createInfiniteAnimation();
+            
+            // Animate name characters
+            tl.to('.hero h1 .char', {
+                y: 0,
+                opacity: 1,
+                duration: 0.6,
+                stagger: 0.05,
+                ease: 'back.out(1.7)',
+                delay: 0.5
+            });
+            
+            // Animate subtitle and button
+            tl.to('#hero-subtitle', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'power3.out'
+            }, '-=0.3');
+            
+            tl.to('#hero-button', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'power3.out'
+            }, '-=0.5');
+            
+            // Animate hero image
+            tl.to('.hero-image', {
+                opacity: 1,
+                duration: 1.5,
+                ease: 'power3.out'
+            }, '-=0.8');
+            
+            // Animate section titles
+            gsap.utils.toArray('.section-title').forEach(title => {
+                gsap.to(title, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1
+                });
+            });
+            
+            // Animate about section
+            gsap.to('.about-text', {
+                scrollTrigger: {
+                    trigger: '.about-text',
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                },
+                x: 0,
+                opacity: 1,
+                duration: 1
+            });
+            
+            gsap.to('.about-image', {
+                scrollTrigger: {
+                    trigger: '.about-image',
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                },
+                x: 0,
+                opacity: 1,
+                duration: 1,
+                rotateY: 0
+            });
+            
             // Animate timeline items
-            gsap.utils.toArray('.timeline-item').forEach(item => {
-                gsap.from(item, {
+            gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+                gsap.to(item, {
                     scrollTrigger: {
                         trigger: item,
                         start: 'top 90%',
                         toggleActions: 'play none none none'
                     },
-                    x: item.classList.contains('even') ? 50 : -50,
-                    opacity: 0,
-                    duration: 1
+                    x: 0,
+                    opacity: 1,
+                    duration: 1,
+                    delay: i * 0.2
                 });
             });
             
             // Animate skill cards
-            gsap.utils.toArray('.skill-card').forEach(card => {
-                gsap.from(card, {
+            gsap.utils.toArray('.skill-card').forEach((card, i) => {
+                gsap.to(card, {
                     scrollTrigger: {
                         trigger: card,
                         start: 'top 90%',
                         toggleActions: 'play none none none'
                     },
-                    y: 30,
-                    opacity: 0,
+                    y: 0,
+                    opacity: 1,
                     duration: 0.8,
-                    stagger: 0.2
+                    rotateX: 0,
+                    delay: i * 0.1
                 });
+            });
+            
+            // Animate experience cards
+            gsap.utils.toArray('.experience-card').forEach(card => {
+                gsap.to(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1
+                });
+            });
+            
+            // Animate certification cards
+            gsap.utils.toArray('.cert-card').forEach((card, i) => {
+                gsap.to(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    rotateX: 0,
+                    delay: i * 0.1
+                });
+            });
+            
+            // Animate contact info
+            gsap.to('.contact-info', {
+                scrollTrigger: {
+                    trigger: '.contact-info',
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1
+            });
+            
+            // Floating animation for background elements
+            gsap.to('.bg-element', {
+                y: 30,
+                rotation: 5,
+                duration: 3,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+                stagger: 0.5
             });
         });
     </script>
